@@ -29,4 +29,15 @@ public class LoginTest {
     public void tearDown() {
         driver.quit();
     }
+
+    @Test
+    public void invalidPassword() {
+        driver.get("https://the-internet.herokuapp.com/login");
+        driver.findElement(By.id("username")).sendKeys("tomsmith");
+        driver.findElement(By.id("password")).sendKeys("wrong123");
+        driver.findElement(By.cssSelector("button[type='submit']")).click();
+        String message = new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10))
+            .until(d -> d.findElement(By.id("flash"))).getText();
+        Assert.assertTrue(message.contains("Your password is invalid!"));
+    }
 }
